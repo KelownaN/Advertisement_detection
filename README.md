@@ -8,6 +8,8 @@ Traditional ad blockers often rely on predefined rules and filter lists to ident
 
 This project investigates whether a machine learning approach can provide a more effective way of classifying advertisement resources.
 
+The project focuses on classifying advertisement and non-advertisement examples from a dataset. It does not currently operate as a browser extension or block advertisements directly on live websites.
+
 ## Research Question
 
 Can data mining make advertisement detection more adaptable and accurate than static rules?
@@ -58,8 +60,7 @@ No additional dataset download is required to run the project.
 
 ## Project Structure
 
-```text
-Advertisement_Detection_Project/
+Advertisement_detection/
 │
 ├── datasets/
 │   ├── advert_data_set.data
@@ -70,12 +71,10 @@ Advertisement_Detection_Project/
 │   ├── naive_bayes.py
 │   └── rule_based.py
 │
-├── results/
-│
+├── INSE6180_Kelowna_Ngoyi_Final_Project_Report.docx
 ├── requirements.txt
 ├── .gitignore
 └── README.md
-```
 
 ## Technologies Used
 
@@ -90,13 +89,13 @@ Advertisement_Detection_Project/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/KelownaN/Advertisement_detection.git
 ```
 
-### 2. Navigate to the project directory
+### 2. Navigate to the project folder
 
 ```bash
-cd Advertisement_Detection_Project
+cd Advertisement_detection
 ```
 
 ### 3. Install the required libraries
@@ -105,15 +104,13 @@ cd Advertisement_Detection_Project
 pip install -r requirements.txt
 ```
 
-### 4. Download the dataset
-
-Download the dataset from the Mendeley Data link above and place the required files inside the `datasets/` folder.
-
-### 5. Run the project
+### 4. Run the project
 
 ```bash
 python src/main.py
 ```
+
+The dataset files are already included in the `datasets/` folder, so no additional download is required.
 
 ## Experimental Setup
 
@@ -134,7 +131,7 @@ The following metrics are used:
 
 ## Experimental Results
 
-The following results were obtained during the initial evaluation:
+The following results were obtained from the experiments:
 
 Rule-Based Results: 
 Accuracy: 76.25%
