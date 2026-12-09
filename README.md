@@ -60,6 +60,7 @@ No additional dataset download is required to run the project.
 
 ## Project Structure
 
+```text
 Advertisement_detection/
 │
 ├── datasets/
@@ -75,6 +76,7 @@ Advertisement_detection/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
+```
 
 ## Technologies Used
 
