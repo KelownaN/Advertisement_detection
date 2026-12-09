@@ -26,13 +26,13 @@ class RuleBasedAdBlocker:
 
             is_ad = False
 
-            # Rule 1: Check for advertising-related indicators
+            # Check for advertising-related indicators
             for feature in ad_features:
                 if row[feature] == 1:
                     is_ad = True
                     break
 
-            # Rule 2: Check for unusually large webpage elements
+            # Check for unusually large webpage elements
             if row["width"] > 300 and row["height"] > 50:
                 is_ad = True
 

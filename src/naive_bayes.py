@@ -33,7 +33,7 @@ class MixedNaiveBayes:
                 X_class[self.numeric_features].var(ddof=0) + 1e-9
             )
 
-            # Bernoulli probabilities for binary features
+            # Bernoulli probabilities (binary features)
             self.binary_probs[c] = (
                 (X_class[self.binary_features].sum() + 1)
                 / (len(X_class) + 2)
@@ -49,10 +49,10 @@ class MixedNaiveBayes:
 
             for c in self.classes:
 
-                # Start with prior probability
+                # Prior probability
                 score = np.log(self.class_probs[c])
 
-                # Gaussian probability for numerical features
+                # Gaussian probability (numerical features)
                 for feature in self.numeric_features:
 
                     mean = self.means[c][feature]
@@ -63,7 +63,7 @@ class MixedNaiveBayes:
                     score += -0.5 * np.log(2 * np.pi * variance)
                     score += -((value - mean) ** 2) / (2 * variance)
 
-                # Bernoulli probability for binary features
+                # Bernoulli probability (binary features)
                 for feature in self.binary_features:
 
                     p = self.binary_probs[c][feature]
