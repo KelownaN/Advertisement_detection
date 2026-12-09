@@ -4,14 +4,12 @@ from sklearn.model_selection import train_test_split
 from naive_bayes import MixedNaiveBayes
 from rule_based import RuleBasedAdBlocker
 
-# Feature names
 names = pd.read_csv(
     "datasets/advert_data_set_names.csv",
     skiprows=1,
     header=None
 )[0].tolist()
 
-# Actual dataset
 data = pd.read_csv(
     "datasets/advert_data_set.data",
     header=None
@@ -22,7 +20,6 @@ data.columns = names
 X = data.drop("category", axis=1)
 y = data["category"]
 
-# Step 5: Display dataset information
 print("Dataset shape:", data.shape)
 
 print("\nFirst five rows:")
@@ -35,7 +32,7 @@ print("\nFeature columns:", X.shape[1])
 
 print("\nMissing values:", data.isnull().sum().sum())
 
-# Splitting the dataset
+# Splitting dataset for training vs testing data
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -50,16 +47,14 @@ print("Testing examples:", len(X_test))
 print("Training labels:", len(y_train))
 print("Testing labels:", len(y_test))
 
-# Step 8: Create the Naive Bayes classifier
+# ----------- Naive Bayes classifier -----------
 model = MixedNaiveBayes()
 
-# Step 9: Train the classifier
+# Train classifier
 model.fit(X_train, y_train)
 
-# Step 10: Make predictions
 predictions = model.predict(X_test)
 
-# Step 11: Display predictions
 print("\nNaive Bayes Predictions:")
 print(predictions)
 
@@ -74,8 +69,7 @@ from sklearn.metrics import (
     confusion_matrix
 )
 
-# Step 12: Calculate performance metrics
-
+# Performance metrics
 accuracy = accuracy_score(y_test, predictions)
 
 precision = precision_score(
@@ -90,15 +84,12 @@ f1 = f1_score(
     y_test, predictions, pos_label=1, zero_division=0
 )
 
-# Confusion matrix
 tn, fp, fn, tp = confusion_matrix(
     y_test, predictions, labels=[0, 1]
 ).ravel()
 
-# False Positive Rate
 false_positive_rate = fp / (fp + tn) if (fp + tn) > 0 else 0
 
-# Display results
 print("\n===== NAIVE BAYES RESULTS =====")
 print("Accuracy:", round(accuracy, 4))
 print("Precision:", round(precision, 4))
@@ -112,13 +103,12 @@ print("False Positives:", fp)
 print("False Negatives:", fn)
 print("True Positives:", tp)
 
-# Step 13: Create the rule-based classifier
+# ----------- Rule-based classifier -----------
 rule_model = RuleBasedAdBlocker()
 
-# Step 14: Make predictions
 rule_predictions = rule_model.predict(X_test)
 
-# Step 15: Evaluate rule-based classifier
+# Evaluate rule-based
 rule_accuracy = accuracy_score(y_test, rule_predictions)
 
 rule_precision = precision_score(
